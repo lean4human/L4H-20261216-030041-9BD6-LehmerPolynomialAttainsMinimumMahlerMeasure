@@ -15,9 +15,9 @@
       "state": "preparing",
       "target_digest": "4b514c4f1b8bad89541400265b9625971befd1a9ad571f861cc308201d30e516",
       "source": {
-        "revision": "9370683ea197890f9de87107e7791a66bf59093d",
+        "revision": "fcfa2d89a26960554eb6f2f1944c345e969748bb",
         "path": "README.md",
-        "sha256": "9f704b1eadee271c03a66efd4dbb2b944f584d445abc2e32f5428f0bf911c1ae",
+        "sha256": "557a269ac969ba226beb033e040f43f0f9d2a7776028e237a16aad2b432a7873",
         "authors": [
           "ninohiro",
           "Paul Lezeau"
