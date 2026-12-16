@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A nonzero constant has an empty root multiset and measure equal to its absolute value. In particular, the definition sends 2 to 2 and −2 to 2.",
+      "clause": "mahler-measure",
+      "conclusion": "Each root contributes its modulus when that modulus exceeds one and contributes one otherwise. Multiplying these factors by the leading coefficient norm gives the multiplicative measure as a real number.",
+      "definitions": "The leading coefficient of the complex image supplies the absolute value of the scalar in the factorization. The multiset of roots supplies one factor per occurrence, so repeated roots contribute repeated powers.",
+      "dependencies": "Algebraic closure gives a complete factorization over the complex numbers. Injectivity of the coefficient map preserves degree and the leading coefficient of each nonzero input.",
+      "hypotheses": "The manuscript assumes a nonzero polynomial only for the factorization formula. The embedding of the integers into the complex numbers is injective, so an integer polynomial with a nonzero coefficient has a nonzero complex image.",
+      "nonvacuity": "For the integer polynomial (X − 2)², the root 2 occurs twice. Its product gives measure 4, which distinguishes the stated measure from a product over distinct roots.",
+      "quantifiers": "The manuscript gives the product for every nonzero complex polynomial. The target applies that same product to the complex image of every integer polynomial.",
+      "scope_and_credit": "Formal Conjectures lines 38–42 use precisely this complex-root product and the same coefficient map. Complex roots supply the factors while the minimization concerns integer coefficients.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero value makes the strict comparison 1 < M(0) false. Hence zero is admitted by the integer-polynomial binder and contributes no measure to the set above one.",
+      "clause": "zero-convention",
+      "conclusion": "The leading coefficient contributes a factor of zero. Its product with the remaining real factor is zero, yielding M(0) = 0.",
+      "definitions": "Mapping the zero polynomial gives zero over the complex numbers. Its leading coefficient has norm zero, and the finite product in the definition is a real number.",
+      "dependencies": "Polynomial.map sends zero to zero, the leading coefficient of zero is zero, and a real product with a factor of zero vanishes.",
+      "hypotheses": "The identity requires f = 0. The evaluation uses no factorization of the zero polynomial, whose roots as a set would fill the complex numbers.",
+      "nonvacuity": "This convention assigns zero a value distinct from the unit polynomial, whose leading coefficient norm and empty root product both equal one.",
+      "quantifiers": "This identity concerns the single polynomial f = 0. The same measure definition is used at zero and at all other inputs.",
+      "scope_and_credit": "The zero convention in the bilingual manuscript is the value already implied by the product in Formal Conjectures lines 38–42. It leaves the set of admissible measures above one unchanged.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The quantifier includes zero, units, and nonunit constants. Zero and units fail the threshold. Constants 2 and −2 satisfy it, so the comparison applies to them.",
+      "clause": "integer-domain",
+      "conclusion": "The same candidate value is required to bound the measure of each qualifying integer polynomial, regardless of whether its leading coefficient is a unit.",
+      "definitions": "The type ℤ[X] specifies an integer coefficient ring. The map to ℂ[X] operates inside the definition of M and allows the use of complex roots.",
+      "dependencies": "The injective integer-to-complex coefficient map preserves the polynomial while enabling complex root extraction. The leading coefficient norm keeps the contribution of nonmonic inputs.",
+      "hypotheses": "The sole condition on a bound polynomial is 1 < M(f). In particular, there are no monicity, irreducibility, reciprocity, or positive-degree hypotheses.",
+      "nonvacuity": "The constant polynomial 2 has measure 2. It witnesses that the threshold leaves an admissible input even before verifying the measure of the fixed degree-ten example.",
+      "quantifiers": "The binder ranges over every one-variable integer polynomial of arbitrary finite degree. The premise tests its measure after binding it.",
+      "scope_and_credit": "The 2025 patch binds f in ℤ[X], and the fixed declaration uses the same domain in its infimum. Smyth describes the 1933 approximation question for monic integer polynomials.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The constant term is one, so zero is outside the root multiset of L. The leading term is X to the tenth power, with no higher term that could change the degree.",
+      "clause": "lehmer-polynomial",
+      "conclusion": "The same coefficient vector identifies the baseline in the manuscript, in the Lean target, and in both Formal Conjectures revisions. This fixes an exact value through M(L).",
+      "definitions": "The coefficients are +1 in degrees 10, 9, 1, and 0, and −1 in degrees 7, 6, 5, 4, and 3. The coefficients in degrees 8 and 2 are zero.",
+      "dependencies": "The Lean expression uses the polynomial indeterminate X and integer-ring operations. Expanding the sums and subtractions gives the coefficient vector above without any numerical approximation.",
+      "hypotheses": "All the coefficients are integers and the coefficient in degree ten is one. Therefore L has degree exactly ten and is eligible for the same measure as the comparison polynomials.",
+      "nonvacuity": "At X = 1 the value is −1 and at X = 2 the value is 1291. These exact evaluations show that the displayed polynomial has a real root strictly between 1 and 2.",
+      "quantifiers": "The degree-ten polynomial is defined once by its coefficients. The measure M(L) uses that fixed polynomial in both conjuncts.",
+      "scope_and_credit": "Both Formal Conjectures revisions name this polynomial. Smyth's survey and the Optimization Constants entry attribute the degree-ten example to Lehmer's 1933 work.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If the candidate measure equalled one, it would lie outside the set by the strict threshold, even though one is always a lower bound of that set. The strict inequality secures attainment by L.",
+      "clause": "attainment-above-one",
+      "conclusion": "The root r supplies a factor equal to r and all remaining factors are at least one. Hence M(L) is at least r and strictly exceeds one, establishing actual membership.",
+      "definitions": "For the monic polynomial L the leading coefficient norm is one, so M(L) is the product of the factors max(1, |α|) for its complex roots with multiplicity.",
+      "dependencies": "The argument uses the intermediate value theorem for a real polynomial, the inclusion of real roots into the complex roots, and the fact that the other finite product factors are at least one.",
+      "hypotheses": "The exact values L(1) = −1 and L(2) = 1291 have opposite signs. Continuity of the real evaluation of L gives a real root r with 1 < r < 2.",
+      "nonvacuity": "Once M(L) > 1, the universal bound applies with f = L and gives equality in the comparison. Thus L is a qualifying witness for the value in the statement.",
+      "quantifiers": "The strict inequality tests only the fixed polynomial L. Its conjunction with the universal bound places the proposed lower bound in the admissible set.",
+      "scope_and_credit": "Optimization Constants 40a records the measure of this same example above one as an upper bound for the infimum. The sign-change argument verifies membership exactly.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Measures equal to one, including the measure of the polynomial 1, give a false premise and leave the bound applicable only above one. Equality M(f) = M(L) is permitted for any admissible f.",
+      "clause": "universal-lower-bound",
+      "conclusion": "A lower bound M(L) for every member of S is equivalent to M(L) ≤ inf S by the greatest-lower-bound property. The comparison is weak, so it allows equality at L.",
+      "definitions": "Let S be the set of real values M(f) with f in ℤ[X] and M(f) > 1. The fixed declaration calls the infimum of this set lehmerConstant.",
+      "dependencies": "For nonempty bounded-below S, its real infimum is both a lower bound and the greatest such bound. These two directions give the equivalence with the 2025 pointwise formula.",
+      "hypotheses": "The pointwise implication assumes 1 < M(f). The infimum comparison uses that S is nonempty, since M(2) = 2, and bounded below by 1.",
+      "nonvacuity": "The sign change between 1 and 2 proves L qualifies. Consequently inf S ≤ M(L), and the conjectural reverse bound would establish the minimum and its attainment.",
+      "quantifiers": "The order of binders fixes L before every integer polynomial f is considered. For each such f, the threshold M(f) > 1 is the antecedent of the bound.",
+      "scope_and_credit": "The 2025 patch gives the pointwise bound and the fixed Formal Conjectures declaration gives the infimum inequality. The result would identify a specific optimum, while the 1933 question asks about approaching one.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "fb5fead44665ee56a0b0aae3e7fb1b2418fa8630efb93d233b2e584974705214",
+  "repository": "lean4human/L4H-20261216-030041-9BD6-LehmerPolynomialAttainsMinimumMahlerMeasure",
+  "reviewer_operation": "site-review-UHTHnhec2xrAo4ULqQUontA0zVEqUBiBp6A4e2Ke79Y",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed Formal Conjectures source lines 38–42 specify the same product and integer coefficient map, lines 44–50 take the infimum over precisely the measures greater than one, and lines 61–69 give the fixed polynomial and the conjectural lower bound for that infimum. The introducing patch lines 49–57 give the identical polynomial and the same inequality pointwise. The set is nonempty since the constant polynomial 2 has measure 2, and 1 is a lower bound. Thus being a lower bound for every member of the set is equivalent to being at most its infimum. The strict membership clause follows independently from the sign change L(1) = −1 and L(2) = 1291, so the converse inequality between the infimum and the candidate follows by testing L. These facts determine the exact optimum and attainment. The 1933 approximation question is historical context, as documented by Smyth §2, and an unspecified positive gap alone leaves the optimal value undetermined.",
+  "source_digest": "557a269ac969ba226beb033e040f43f0f9d2a7776028e237a16aad2b432a7873",
+  "target_id": "proposition"
+}
