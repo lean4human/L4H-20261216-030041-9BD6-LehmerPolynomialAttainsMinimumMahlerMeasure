@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "4b514c4f1b8bad89541400265b9625971befd1a9ad571f861cc308201d30e516",
-      "source": {
-        "revision": "fcfa2d89a26960554eb6f2f1944c345e969748bb",
-        "path": "README.md",
-        "sha256": "557a269ac969ba226beb033e040f43f0f9d2a7776028e237a16aad2b432a7873",
-        "authors": [
-          "ninohiro",
-          "Paul Lezeau"
-        ],
-        "locator": "Formal Conjectures, Lehmer’s Mahler measure problem, best-value variant, lines 61–69 of the December 12, 2026 revision. The pointwise form appeared in the June 5, 2025 introducing commit.",
-        "prior_credit": "D. H. Lehmer posed the approximation question for monic integer polynomials and gave the degree-ten example in 1933. ninohiro and Paul Lezeau authored the 2025 Formal Conjectures formulation of the exact lower bound. The earliest proposer of the exact optimum is unconfirmed."
-      },
       "reading": {
         "en": {
           "statement": "Let\n$$\nL(X)=X^{10}+X^9-X^7-X^6-X^5-X^4-X^3+X+1.\n$$\nIs $M(L)$ the smallest multiplicative Mahler measure strictly greater than $1$ among all polynomials in $\\mathbb{Z}[X]$? The conjecture asserts both $1<M(L)$ and $M(L)\\le M(f)$ for every $f\\in\\mathbb{Z}[X]$ with $1<M(f)$.",
@@ -36,7 +23,44 @@
           "title": "Lehmer 的 Mahler 测度问题中大于一的最小值",
           "value": "在所有整系数多项式的测度中固定大于一的猜想最小值，并明确给出达到该值的多项式。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The zero polynomial has measure zero and the constant units have measure one. Unit-modulus roots contribute one, repeated roots contribute once per multiplicity, and admissible polynomials can have equality in the lower bound.",
+        "correspondence": {
+          "conclusion": "The fixed degree-ten polynomial L has measure strictly greater than one, and its measure is at most that of every qualifying integer polynomial.",
+          "correspondence": "The admissible set is nonempty and bounded below. Its infimum is at least M(L) exactly when all its elements are at least M(L). Independently, the real sign change of L gives M(L) > 1, so the same M(L) lies in the set and is an upper bound for its infimum.",
+          "definitions": "The measure of an integer polynomial is computed after embedding its coefficients into the complex numbers. Multiply the leading coefficient norm by the product of the maxima of one and each complex root modulus, counted with multiplicity. This expression gives zero on the zero polynomial.",
+          "hypotheses": "The universal quantifier uses all integer polynomials and the only premise for each comparison is that its measure strictly exceeds one.",
+          "reviewer": "site-review-UHTHnhec2xrAo4ULqQUontA0zVEqUBiBp6A4e2Ke79Y",
+          "scope": "The best-value claim names an exact minimizer and its exact measure. Lehmer’s 1933 question concerns approaching one from above for monic integer polynomials. The best-value claim implies a positive gap, while existence of a gap alone specifies no optimal value.",
+          "source_statement": "Formal Conjectures commit 9bc65daced6ad17f08f3fada894af359ce75c38b, lines 38–50 and 61–69, defines the measure, the admissible infimum and the selected best variant. Introducing commit 7b2e21abfb5851bfcb08a288a8adb1f16e69f448, lines 49–57, fixes the same polynomial and states the pointwise lower bound."
+        },
+        "dependencies": "The equivalence uses the coefficient embedding, complete complex factorization with multiplicities, continuity of real polynomial evaluation, and the greatest-lower-bound property of real infima for nonempty bounded-below sets.",
+        "domains": "The comparison domain is ℤ[X], the root calculation takes place in ℂ[X], and measures and their infimum are real. Integer polynomials of all degrees and leading coefficients are included, subject to the threshold.",
+        "evidence": {
+          "audit_sha256": "ab10db7f36ba887b13f9521f2a2508a449934880a3ce53597ab0d09b23d23c62",
+          "owner_pull_request": 1,
+          "proposal_sha256": "fb5fead44665ee56a0b0aae3e7fb1b2418fa8630efb93d233b2e584974705214"
+        },
+        "nonvacuity": "The constant polynomial 2 has measure 2. Also, L(1) = −1 and L(2) = 1291, so a real root between one and two guarantees M(L) > 1 and gives an admissible minimizer if the claimed lower bound holds.",
+        "preparer": "site-publication-fcfa2d89a26960554eb6f2f1944c345e969748bb",
+        "reviewer": "site-review-UHTHnhec2xrAo4ULqQUontA0zVEqUBiBp6A4e2Ke79Y",
+        "source_sha256": "557a269ac969ba226beb033e040f43f0f9d2a7776028e237a16aad2b432a7873",
+        "target_digest": "4b514c4f1b8bad89541400265b9625971befd1a9ad571f861cc308201d30e516"
+      },
+      "source": {
+        "authors": [
+          "ninohiro",
+          "Paul Lezeau"
+        ],
+        "locator": "Formal Conjectures, Lehmer’s Mahler measure problem, best-value variant, lines 61–69 of the December 12, 2026 revision. The pointwise form appeared in the June 5, 2025 introducing commit.",
+        "path": "README.md",
+        "prior_credit": "D. H. Lehmer posed the approximation question for monic integer polynomials and gave the degree-ten example in 1933. ninohiro and Paul Lezeau authored the 2025 Formal Conjectures formulation of the exact lower bound. The earliest proposer of the exact optimum is unconfirmed.",
+        "revision": "fcfa2d89a26960554eb6f2f1944c345e969748bb",
+        "sha256": "557a269ac969ba226beb033e040f43f0f9d2a7776028e237a16aad2b432a7873"
+      },
+      "state": "ready",
+      "target_digest": "4b514c4f1b8bad89541400265b9625971befd1a9ad571f861cc308201d30e516"
     }
   }
 }
