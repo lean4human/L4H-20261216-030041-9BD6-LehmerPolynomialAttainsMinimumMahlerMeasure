@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261216-030041-9BD6-LehmerPolynomialAttainsMinimumMahlerMeasure",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "4b514c4f1b8bad89541400265b9625971befd1a9ad571f861cc308201d30e516",
+      "source": {
+        "revision": "9370683ea197890f9de87107e7791a66bf59093d",
+        "path": "README.md",
+        "sha256": "9f704b1eadee271c03a66efd4dbb2b944f584d445abc2e32f5428f0bf911c1ae",
+        "authors": [
+          "ninohiro",
+          "Paul Lezeau"
+        ],
+        "locator": "Formal Conjectures, Lehmer’s Mahler measure problem, best-value variant, lines 61–69 of the December 12, 2026 revision. The pointwise form appeared in the June 5, 2025 introducing commit.",
+        "prior_credit": "D. H. Lehmer posed the approximation question for monic integer polynomials and gave the degree-ten example in 1933. ninohiro and Paul Lezeau authored the 2025 Formal Conjectures formulation of the exact lower bound. The earliest proposer of the exact optimum is unconfirmed."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let\n$$\nL(X)=X^{10}+X^9-X^7-X^6-X^5-X^4-X^3+X+1.\n$$\nIs $M(L)$ the smallest multiplicative Mahler measure strictly greater than $1$ among all polynomials in $\\mathbb{Z}[X]$? The conjecture asserts both $1<M(L)$ and $M(L)\\le M(f)$ for every $f\\in\\mathbb{Z}[X]$ with $1<M(f)$.",
+          "title": "The exact minimum in Lehmer’s Mahler measure problem",
+          "value": "Identifies the conjectured least measure above one across all integer polynomials and names the polynomial that attains it."
+        },
+        "zh": {
+          "statement": "令\n$$\nL(X)=X^{10}+X^9-X^7-X^6-X^5-X^4-X^3+X+1.\n$$\n在所有整系数多项式中，$M(L)$ 是否是严格大于 $1$ 的最小乘法 Mahler 测度？该猜想断言 $1<M(L)$，且每个满足 $1<M(f)$ 的 $f\\in\\mathbb{Z}[X]$ 都有 $M(L)\\le M(f)$。",
+          "title": "Lehmer 的 Mahler 测度问题中大于一的最小值",
+          "value": "在所有整系数多项式的测度中固定大于一的猜想最小值，并明确给出达到该值的多项式。"
+        }
+      }
+    }
+  }
 }
